@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>app luyen danh chu </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <h1>⌨️  tren the gian nay khong ai dep trai bang tri quan</h1>
+        
+        <!-- Mode Selection -->
+        <div class="mode-selection">
+            <button class="mode-btn active" data-mode="free">Free Mode</button>
+            <button class="mode-btn" data-mode="1">1 Minute</button>
+            <button class="mode-btn" data-mode="3">3 Minutes</button>
+        </div>
+        
+        <div class="header-buttons">
+            <button id="resetBtn" class="btn-glow">Reset</button>
+            <button id="settingsBtn" class="btn-secondary">⚙️ Settings</button>
+            <button id="leaderboardBtn" class="btn-secondary">🏆 Leaderboard</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- Countdown Display (cho chế độ có thời gian) -->
+        <div id="countdownDisplay" class="countdown hidden">
+            <span class="countdown-label">Time Remaining:</span>
+            <span id="countdown" class="countdown-value">60s</span>
+        </div>
+
+        <!-- Khung hiển thị từ -->
+        <div id="wordsDisplay" class="words-container"></div>
+
+        <!-- Ô input gõ từ -->
+        <input 
+            type="text" 
+            id="typingInput" 
+            class="typing-input" 
+            placeholder="Bắt đầu gõ từ đầu tiên..."
+            autocomplete="off"
+            spellcheck="false"
+        >
+    </main>
+
+    <!-- FOOTER - Thống kê -->
+    <footer>
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-label">Time</span>
+                <span id="timeDisplay" class="stat-value">0s</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">WPM</span>
+                <span id="wpmDisplay" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Accuracy</span>
+                <span id="accuracyDisplay" class="stat-value">100%</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Progress</span>
+                <span id="progressDisplay" class="stat-value">0/100</span>
+            </div>
+        </div>
+        
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <div id="progressFill" class="progress-fill"></div>
+        </div>
+
+        <!-- Best Score -->
+        <div id="bestScore" class="best-score">
+            🏆 Best WPM: <span id="bestWPM">0</span>
+        </div>
+    </footer>
+
+    <!-- Modal kết quả -->
+    <div id="resultModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>🎉 Hoàn thành!</h2>
+            <div id="newRecord" class="new-record hidden">🎊 NEW RECORD!</div>
+            <div class="result-stats">
+                <p>Chế độ: <strong id="finalMode"></strong></p>
+                <p>Thời gian: <strong id="finalTime"></strong></p>
+                <p>Tốc độ: <strong id="finalWPM"></strong> WPM</p>
+                <p>Độ chính xác: <strong id="finalAccuracy"></strong></p>
+                <p>Từ đúng: <strong id="finalCorrect"></strong></p>
+                <p>Lỗi: <strong id="finalErrors"></strong></p>
+            </div>
+            <button id="playAgainBtn" class="btn-glow">Chơi lại</button>
+        </div>
+    </div>
+
+    <!-- Modal Settings -->
+    <div id="settingsModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>⚙️ Cài đặt</h2>
+            <div class="settings-content">
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="soundToggle" checked>
+                        Bật âm thanh
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        Số từ mỗi lượt:
+                        <select id="wordCount">
+                            <option value="50">50 từ</option>
+                            <option value="100" selected>100 từ</option>
+                            <option value="150">150 từ</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+            <button id="closeSettings" class="btn-glow">Đóng</button>
+        </div>
+    </div>
+
+    <!-- Modal Leaderboard -->
+    <div id="leaderboardModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>🏆 Bảng Xếp Hạng</h2>
+            <div id="leaderboardContent" class="leaderboard-content"></div>
+            <button id="clearLeaderboard" class="btn-secondary">Xóa Lịch Sử</button>
+            <button id="closeLeaderboard" class="btn-glow">Đóng</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

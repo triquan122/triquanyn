@@ -1,0 +1,530 @@
+/* ===========================
+   RESET & VARIABLES
+   =========================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-dark: #0f172a;
+    --bg-darker: #020617;
+    --accent: #06b6d4;
+    --accent-glow: #22d3ee;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --success: #10b981;
+    --error: #ef4444;
+    --warning: #f59e0b;
+    --word-bg: #1e293b;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+/* ===========================
+   HEADER
+   =========================== */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent-glow) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Mode Selection */
+.mode-selection {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.mode-btn {
+    background: var(--word-bg);
+    color: var(--text-secondary);
+    border: 2px solid transparent;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.mode-btn:hover {
+    border-color: var(--accent);
+    color: var(--text-primary);
+}
+
+.mode-btn.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+}
+
+/* Header Buttons */
+.header-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-glow {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+}
+
+.btn-glow:hover {
+    background: var(--accent-glow);
+    box-shadow: 0 0 30px rgba(34, 211, 238, 0.6);
+    transform: translateY(-2px);
+}
+
+.btn-glow:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    background: var(--word-bg);
+    color: var(--text-primary);
+    border: 2px solid var(--accent);
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: var(--accent);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* ===========================
+   MAIN - Words Display
+   =========================== */
+main {
+    flex: 1;
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Countdown Display */
+.countdown {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: var(--word-bg);
+    border-radius: 8px;
+    border: 2px solid var(--warning);
+}
+
+.countdown.hidden {
+    display: none;
+}
+
+.countdown-label {
+    color: var(--text-secondary);
+    margin-right: 10px;
+}
+
+.countdown-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--warning);
+}
+
+.countdown-value.urgent {
+    color: var(--error);
+    animation: pulse 0.5s ease-in-out infinite;
+}
+
+.words-container {
+    background: var(--word-bg);
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 20px;
+    min-height: 200px;
+    line-height: 2.5;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    word-wrap: break-word;
+}
+
+.word {
+    display: inline-block;
+    margin: 0 8px 8px 0;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+/* Từ đang gõ */
+.word.current {
+    background: rgba(6, 182, 212, 0.2);
+    border-bottom: 3px solid var(--accent);
+    animation: pulse 1s ease-in-out infinite;
+}
+
+/* Từ gõ đúng */
+.word.correct {
+    color: var(--success);
+    animation: flashGreen 0.3s ease;
+}
+
+/* Từ gõ sai */
+.word.incorrect {
+    color: var(--error);
+    animation: shake 0.3s ease;
+}
+
+/* ===========================
+   ANIMATIONS
+   =========================== */
+@keyframes pulse {
+    0%, 100% { 
+        transform: scale(1); 
+    }
+    50% { 
+        transform: scale(1.05); 
+    }
+}
+
+@keyframes flashGreen {
+    0% { 
+        background: rgba(16, 185, 129, 0.4);
+        transform: scale(1.1);
+    }
+    100% { 
+        background: transparent;
+        transform: scale(1);
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* ===========================
+   INPUT
+   =========================== */
+.typing-input {
+    width: 100%;
+    background: var(--word-bg);
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    padding: 15px 20px;
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.2);
+}
+
+.typing-input:focus {
+    border-color: var(--accent-glow);
+    box-shadow: 0 0 25px rgba(34, 211, 238, 0.4);
+}
+
+.typing-input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ===========================
+   FOOTER - Stats
+   =========================== */
+footer {
+    max-width: 1000px;
+    width: 100%;
+    margin: 20px auto 0;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-item {
+    background: var(--word-bg);
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent-glow);
+}
+
+/* Progress Bar */
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--word-bg);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+    margin-bottom: 15px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent-glow) 100%);
+    width: 0%;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 10px var(--accent-glow);
+}
+
+/* Best Score */
+.best-score {
+    text-align: center;
+    padding: 10px;
+    background: var(--word-bg);
+    border-radius: 8px;
+    font-size: 1.1rem;
+    color: var(--warning);
+    font-weight: 600;
+}
+
+/* ===========================
+   MODAL
+   =========================== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: var(--bg-dark);
+    padding: 40px;
+    border-radius: 16px;
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--accent);
+    animation: modalSlide 0.3s ease;
+}
+
+@keyframes modalSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-content h2 {
+    font-size: 2rem;
+    margin-bottom: 25px;
+    color: var(--accent-glow);
+}
+
+/* New Record Badge */
+.new-record {
+    background: var(--warning);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    animation: bounce 0.5s ease;
+}
+
+.new-record.hidden {
+    display: none;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.result-stats {
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.result-stats p {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: var(--text-secondary);
+}
+
+.result-stats strong {
+    color: var(--text-primary);
+    font-size: 1.2rem;
+}
+
+/* Settings Content */
+.settings-content {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.setting-item {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: var(--word-bg);
+    border-radius: 8px;
+}
+
+.setting-item label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.setting-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.setting-item select {
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    border: 2px solid var(--accent);
+    padding: 8px;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+/* Leaderboard Content */
+.leaderboard-content {
+    margin-bottom: 20px;
+}
+
+.leaderboard-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: var(--word-bg);
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.leaderboard-item.gold {
+    border: 2px solid #ffd700;
+}
+
+.leaderboard-item.silver {
+    border: 2px solid #c0c0c0;
+}
+
+.leaderboard-item.bronze {
+    border: 2px solid #cd7f32;
+}
+
+.leaderboard-rank {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 40px;
+}
+
+.leaderboard-info {
+    flex: 1;
+    text-align: left;
+}
+
+.leaderboard-wpm {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--warning);
+}
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .words-container {
+        font-size: 1rem;
+        padding: 20px;
+    }
+    
+    .typing-input {
+        font-size: 1rem;
+    }
+    
+    .stat-value {
+        font-size: 1.2rem;
+    }
+    
+    .mode-selection {
+        flex-direction: column;
+    }
+    
+    .mode-btn {
+        width: 100%;
+    }
+}
